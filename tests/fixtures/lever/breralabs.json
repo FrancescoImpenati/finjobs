@@ -1,0 +1,74 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.eu.lever.co/v0/postings/breralabs?mode=json&skip=0&limit=100",
+    "body": null
+  },
+  "status": 200,
+  "json": [
+    {
+      "id": "0f3c1a2b-1111-4c1e-9a10-aaaaaaaaaaa1",
+      "text": "Product Designer",
+      "country": "IT",
+      "workplaceType": "hybrid",
+      "createdAt": 1795514400000,
+      "categories": {
+        "commitment": "Full-time",
+        "department": "Product",
+        "team": "Design",
+        "location": "Milan",
+        "allLocations": [
+          "Milan"
+        ]
+      },
+      "hostedUrl": "https://jobs.eu.lever.co/breralabs/0f3c1a2b-1111-4c1e-9a10-aaaaaaaaaaa1",
+      "applyUrl": "https://jobs.eu.lever.co/breralabs/0f3c1a2b-1111-4c1e-9a10-aaaaaaaaaaa1/apply",
+      "descriptionPlain": "Job description",
+      "lists": [],
+      "additionalPlain": ""
+    },
+    {
+      "id": "0f3c1a2b-2222-4c1e-9a10-aaaaaaaaaaa2",
+      "text": "Sales Lead DACH",
+      "country": "IT",
+      "workplaceType": "onsite",
+      "createdAt": 1794996000000,
+      "categories": {
+        "commitment": "Full-time",
+        "department": "Product",
+        "team": "Sales",
+        "location": "Munich",
+        "allLocations": [
+          "Munich",
+          "Milan"
+        ]
+      },
+      "hostedUrl": "https://jobs.eu.lever.co/breralabs/0f3c1a2b-2222-4c1e-9a10-aaaaaaaaaaa2",
+      "applyUrl": "https://jobs.eu.lever.co/breralabs/0f3c1a2b-2222-4c1e-9a10-aaaaaaaaaaa2/apply",
+      "descriptionPlain": "Job description",
+      "lists": [],
+      "additionalPlain": ""
+    },
+    {
+      "id": "0f3c1a2b-3333-4c1e-9a10-aaaaaaaaaaa3",
+      "text": "Customer Success Manager",
+      "country": "IT",
+      "workplaceType": "remote",
+      "createdAt": 1794477600000,
+      "categories": {
+        "commitment": "Full-time",
+        "department": "Product",
+        "team": "Customer Success",
+        "location": "Rome",
+        "allLocations": [
+          "Rome"
+        ]
+      },
+      "hostedUrl": "https://jobs.eu.lever.co/breralabs/0f3c1a2b-3333-4c1e-9a10-aaaaaaaaaaa3",
+      "applyUrl": "https://jobs.eu.lever.co/breralabs/0f3c1a2b-3333-4c1e-9a10-aaaaaaaaaaa3/apply",
+      "descriptionPlain": "Job description",
+      "lists": [],
+      "additionalPlain": ""
+    }
+  ]
+}

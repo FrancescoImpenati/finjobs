@@ -1,0 +1,42 @@
+# Companies the pipeline fetches for Milano. One entry per company; `ats` picks the adapter.
+# Only `active: true` entries are fetched. The wider list of target employers, with the
+# platform each one uses, is in companies/census_milano.yaml (phase 0).
+#
+# How to find the keys: open the company's career site and read the URL, or the request
+# in DevTools (Network > Fetch/XHR):
+#   greenhouse       job-boards.greenhouse.io/<board>   (also job-boards.eu.greenhouse.io/<board>)
+#   lever            jobs.lever.co/<site>               (jobs.eu.lever.co -> region: eu)
+#   smartrecruiters  jobs.smartrecruiters.com/<company_id>
+#   workday          https://<host>/wday/cxs/<tenant>/<site>/jobs
+city: milano
+companies:
+  - name: Adyen
+    slug: adyen
+    ats: greenhouse
+    board: adyen
+    note: "verified live 2026-12-03: 247 jobs, 2 in Milan"
+
+  - name: Scalapay
+    slug: scalapay
+    ats: greenhouse
+    board: scalapaysrl
+    note: "verified live 2026-12-03: 11 jobs, 8 in Milan; EU board, served by the global API"
+
+  - name: Visa
+    slug: visa
+    ats: smartrecruiters
+    company_id: Visa
+    active: false
+    note: >-
+      Milan roles on jobs.smartrecruiters.com/Visa. Not fetched yet: api.smartrecruiters.com
+      refused an automated fetch on robots.txt grounds (2026-12-03). Decide whether the
+      documented Posting API is in scope before activating.
+
+  - name: Qonto
+    slug: qonto
+    ats: lever
+    site: qonto
+    active: false
+    note: >-
+      Had Milan roles on jobs.lever.co/qonto, but api.lever.co/v0/postings/qonto returned an
+      empty list on 2026-12-03: the company may have moved to another ATS. Recheck.

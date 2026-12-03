@@ -1,0 +1,139 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://boards-api.greenhouse.io/v1/boards/acmefintech/jobs?content=true",
+    "body": null
+  },
+  "status": 200,
+  "json": {
+    "jobs": [
+      {
+        "id": 4011001,
+        "internal_job_id": 4010001,
+        "title": "Quantitative Analyst",
+        "updated_at": "2026-11-20T10:00:00-05:00",
+        "first_published": "2026-11-18T09:00:00-05:00",
+        "requisition_id": "REQ-4011001",
+        "location": {
+          "name": "Milan, Italy"
+        },
+        "absolute_url": "https://boards.greenhouse.io/acmefintech/jobs/4011001",
+        "metadata": null,
+        "company_name": "Acme Fintech",
+        "language": "en",
+        "content": "&lt;p&gt;Job description&lt;/p&gt;",
+        "departments": [
+          {
+            "id": 1,
+            "name": "Risk & Quant",
+            "child_ids": [],
+            "parent_id": null
+          }
+        ],
+        "offices": [
+          {
+            "id": 0,
+            "name": "Milan",
+            "location": "Milan, Italy",
+            "child_ids": [],
+            "parent_id": null
+          }
+        ]
+      },
+      {
+        "id": 4011002,
+        "internal_job_id": 4010002,
+        "title": "Backend Engineer",
+        "updated_at": "2026-11-20T10:00:00-05:00",
+        "first_published": "2026-11-10T09:00:00-05:00",
+        "requisition_id": "REQ-4011002",
+        "location": {
+          "name": "London, United Kingdom"
+        },
+        "absolute_url": "https://boards.greenhouse.io/acmefintech/jobs/4011002",
+        "metadata": null,
+        "company_name": "Acme Fintech",
+        "language": "en",
+        "content": "&lt;p&gt;Job description&lt;/p&gt;",
+        "departments": [
+          {
+            "id": 1,
+            "name": "Engineering",
+            "child_ids": [],
+            "parent_id": null
+          }
+        ],
+        "offices": [
+          {
+            "id": 0,
+            "name": "London",
+            "location": "London, UK",
+            "child_ids": [],
+            "parent_id": null
+          }
+        ]
+      },
+      {
+        "id": 4011003,
+        "internal_job_id": 4010003,
+        "title": "Risk Manager",
+        "updated_at": "2026-11-20T10:00:00-05:00",
+        "first_published": "2026-11-01T09:00:00-05:00",
+        "requisition_id": "REQ-4011003",
+        "location": {
+          "name": "Remote - Italy"
+        },
+        "absolute_url": "https://boards.greenhouse.io/acmefintech/jobs/4011003",
+        "metadata": null,
+        "company_name": "Acme Fintech",
+        "language": "en",
+        "content": "&lt;p&gt;Job description&lt;/p&gt;",
+        "departments": [
+          {
+            "id": 1,
+            "name": "Risk & Quant",
+            "child_ids": [],
+            "parent_id": null
+          }
+        ],
+        "offices": [
+          {
+            "id": 0,
+            "name": "Milano HQ",
+            "location": "Via Tortona 31, 20144 Milano MI",
+            "child_ids": [],
+            "parent_id": null
+          }
+        ]
+      },
+      {
+        "id": 4011004,
+        "internal_job_id": 4010004,
+        "title": "Data Engineer",
+        "updated_at": "2026-11-20T10:00:00-05:00",
+        "first_published": null,
+        "requisition_id": "REQ-4011004",
+        "location": {
+          "name": "Via Torino 2, 20123"
+        },
+        "absolute_url": "https://boards.greenhouse.io/acmefintech/jobs/4011004",
+        "metadata": null,
+        "company_name": "Acme Fintech",
+        "language": "en",
+        "content": "&lt;p&gt;Job description&lt;/p&gt;",
+        "departments": [
+          {
+            "id": 1,
+            "name": "Engineering",
+            "child_ids": [],
+            "parent_id": null
+          }
+        ],
+        "offices": []
+      }
+    ],
+    "meta": {
+      "total": 4
+    }
+  }
+}

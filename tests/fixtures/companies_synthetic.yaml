@@ -1,0 +1,38 @@
+# Companies tracked for Milano. One entry per company; `ats` picks the adapter.
+#
+# FICTIONAL companies used only by the tests (they match the synthetic fixtures).
+# Replace them with real companies. To find the right keys, open the company's
+# career site and read the URL or the DevTools request:
+#   greenhouse       boards.greenhouse.io/<board>
+#   lever            jobs.lever.co/<site>     (jobs.eu.lever.co -> region: eu)
+#   smartrecruiters  jobs.smartrecruiters.com/<company_id>
+#   workday          https://<host>/wday/cxs/<tenant>/<site>/jobs
+city: milano
+companies:
+  - name: Acme Fintech
+    slug: acme-fintech
+    ats: greenhouse
+    board: acmefintech
+
+  - name: Isola AI
+    slug: isola-ai
+    ats: greenhouse
+    board: isolaai
+
+  - name: Brera Labs
+    slug: brera-labs
+    ats: lever
+    site: breralabs
+    region: eu
+
+  - name: Navigli Foods
+    slug: navigli-foods
+    ats: smartrecruiters
+    company_id: NavigliFoods
+
+  - name: Duomo Bank
+    slug: duomo-bank
+    ats: workday
+    host: duomobank.wd3.myworkdayjobs.com
+    tenant: duomobank
+    site: External

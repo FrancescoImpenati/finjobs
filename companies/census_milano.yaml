@@ -1,0 +1,129 @@
+# Phase 0 census: target employers in Milan and the platform behind each career site.
+# Not read by the pipeline. When an adapter exists and the keys are confirmed, move the
+# company into companies/milano.yaml.
+#
+# confidence:  verified = API called and answered with jobs
+#              url      = inferred from the career-site URL pattern
+#              unknown  = to check in DevTools (Network > Fetch/XHR)
+# adapter:     ready | todo (platform has no adapter yet)
+
+- name: Adyen
+  sector: payments
+  platform: greenhouse
+  keys: {board: adyen}
+  confidence: verified
+  adapter: ready
+
+- name: Scalapay
+  sector: fintech
+  platform: greenhouse
+  keys: {board: scalapaysrl}
+  confidence: verified
+  adapter: ready
+
+- name: Visa
+  sector: payments
+  platform: smartrecruiters
+  keys: {company_id: Visa}
+  confidence: url
+  adapter: ready
+  open_question: robots.txt of api.smartrecruiters.com refuses automated access
+
+- name: Qonto
+  sector: fintech
+  platform: lever
+  keys: {site: qonto}
+  confidence: url
+  adapter: ready
+  open_question: Lever API returned no postings on 2026-12-03
+
+- name: Satispay
+  sector: fintech
+  platform: ashby
+  evidence: jobs.ashbyhq.com/satispay
+  confidence: url
+  adapter: todo
+
+- name: Moneyfarm
+  sector: wealth management
+  platform: workable
+  evidence: apply.workable.com/moneyfarm
+  confidence: url
+  adapter: todo
+
+- name: JPMorgan
+  sector: investment banking
+  platform: oracle_recruiting_cloud
+  evidence: jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001
+  confidence: url
+  adapter: todo
+
+- name: Intesa Sanpaolo
+  sector: banking
+  platform: successfactors
+  evidence: jobs.intesasanpaolo.com/job/<City>-<Title>/<id>/ and /go/ pages
+  confidence: url
+  adapter: todo
+
+- name: UniCredit
+  sector: banking
+  platform: avature
+  evidence: careers.unicredit.eu/<locale>/jobsuche/JobDetail/<title>/<id>
+  confidence: url
+  adapter: todo
+
+- name: Deloitte Italia
+  sector: consulting (FS)
+  platform: avature
+  evidence: deloittecm.avature.net
+  confidence: url
+  adapter: todo
+
+- name: Citi
+  sector: investment banking
+  platform: radancy
+  evidence: jobs.citi.com/job/milano/.../287/<id>; matching by Eightfold
+  confidence: url
+  adapter: todo
+
+- name: BlackRock
+  sector: asset management
+  platform: radancy
+  evidence: careers.blackrock.com/.../45831/<id>; requisitions "R..." suggest Workday behind
+  confidence: url
+  adapter: todo
+
+- name: ING Italia
+  sector: banking
+  platform: radancy
+  evidence: careers.ing.com/en/job/milano/<title>/3121/<id>
+  confidence: url
+  adapter: todo
+
+- name: Morgan Stanley
+  sector: investment banking
+  platform: oleeo
+  evidence: morganstanley.tal.net (graduate programmes)
+  confidence: url
+  adapter: todo
+
+- name: Goldman Sachs
+  sector: investment banking
+  platform: proprietary
+  evidence: higher.gs.com/roles/<id>
+  confidence: url
+  adapter: todo
+
+- name: Generali
+  sector: insurance
+  platform: unknown
+  evidence: generali.com/work-with-us/join-us/job-search links to a recruiting platform not visible in the page
+  confidence: unknown
+  adapter: todo
+
+- name: Mediobanca
+  sector: investment banking
+  platform: unknown
+  evidence: mediobanca.com/en/work-with-us/open-positions.html loads the list from elsewhere
+  confidence: unknown
+  adapter: todo

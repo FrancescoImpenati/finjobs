@@ -1,0 +1,42 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://duomobank.wd3.myworkdayjobs.com/wday/cxs/duomobank/External/jobs",
+    "body": "{\"appliedFacets\": {}, \"limit\": 20, \"offset\": 0, \"searchText\": \"\"}"
+  },
+  "status": 200,
+  "json": {
+    "total": 3,
+    "facets": [],
+    "userAuthenticated": false,
+    "jobPostings": [
+      {
+        "title": "Equity Derivatives Quant",
+        "externalPath": "/job/Milano/Equity-Derivatives-Quant_R-1001",
+        "locationsText": "Milano",
+        "postedOn": "Posted 3 Days Ago",
+        "bulletFields": [
+          "R-1001"
+        ]
+      },
+      {
+        "title": "Credit Risk Analyst",
+        "externalPath": "/job/Roma/Credit-Risk-Analyst_R-1002",
+        "locationsText": "2 Locations",
+        "postedOn": "Posted Yesterday",
+        "bulletFields": [
+          "R-1002"
+        ]
+      },
+      {
+        "title": "Branch Advisor",
+        "externalPath": "/job/Torino/Branch-Advisor_R-1003",
+        "locationsText": "Torino",
+        "postedOn": "Posted 30+ Days Ago",
+        "bulletFields": [
+          "R-1003"
+        ]
+      }
+    ]
+  }
+}

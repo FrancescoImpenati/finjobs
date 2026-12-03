@@ -1,0 +1,156 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.smartrecruiters.com/v1/companies/NavigliFoods/postings?offset=0&limit=100",
+    "body": null
+  },
+  "status": 200,
+  "json": {
+    "offset": 0,
+    "limit": 100,
+    "totalFound": 3,
+    "content": [
+      {
+        "id": "744000090000001",
+        "name": "Brand Manager",
+        "uuid": "uuid-744000090000001",
+        "refNumber": "REF0001",
+        "company": {
+          "identifier": "NavigliFoods",
+          "name": "Navigli Foods"
+        },
+        "releasedDate": "2026-11-21T08:00:00.000Z",
+        "location": {
+          "city": "Milano",
+          "region": "Lombardia",
+          "country": "it",
+          "remote": false,
+          "hybrid": false,
+          "postalCode": "20121",
+          "fullLocation": "Milano, Lombardia, Italy"
+        },
+        "industry": {
+          "id": "food_production",
+          "label": "Food Production"
+        },
+        "department": {
+          "id": "1",
+          "label": "Marketing"
+        },
+        "function": {
+          "id": "marketing",
+          "label": "Marketing"
+        },
+        "typeOfEmployment": {
+          "id": "permanent",
+          "label": "Full-time"
+        },
+        "experienceLevel": {
+          "id": "mid_senior_level",
+          "label": "Mid-Senior Level"
+        },
+        "customField": [],
+        "visibility": "PUBLIC",
+        "ref": "https://api.smartrecruiters.com/v1/companies/NavigliFoods/postings/744000090000001",
+        "language": {
+          "code": "it",
+          "label": "Italiano"
+        }
+      },
+      {
+        "id": "744000090000002",
+        "name": "Plant Operator",
+        "uuid": "uuid-744000090000002",
+        "refNumber": "REF0002",
+        "company": {
+          "identifier": "NavigliFoods",
+          "name": "Navigli Foods"
+        },
+        "releasedDate": "2026-11-12T08:00:00.000Z",
+        "location": {
+          "city": "Lodi",
+          "region": "Lombardia",
+          "country": "it",
+          "remote": false,
+          "hybrid": false,
+          "postalCode": "26900",
+          "fullLocation": "Lodi, Lombardia, Italy"
+        },
+        "industry": {
+          "id": "food_production",
+          "label": "Food Production"
+        },
+        "department": {
+          "id": "1",
+          "label": "Operations"
+        },
+        "function": {
+          "id": "marketing",
+          "label": "Marketing"
+        },
+        "typeOfEmployment": {
+          "id": "permanent",
+          "label": "Full-time"
+        },
+        "experienceLevel": {
+          "id": "mid_senior_level",
+          "label": "Mid-Senior Level"
+        },
+        "customField": [],
+        "visibility": "PUBLIC",
+        "ref": "https://api.smartrecruiters.com/v1/companies/NavigliFoods/postings/744000090000002",
+        "language": {
+          "code": "it",
+          "label": "Italiano"
+        }
+      },
+      {
+        "id": "744000090000003",
+        "name": "Supply Chain Analyst",
+        "uuid": "uuid-744000090000003",
+        "refNumber": "REF0003",
+        "company": {
+          "identifier": "NavigliFoods",
+          "name": "Navigli Foods"
+        },
+        "releasedDate": "2026-11-05T08:00:00.000Z",
+        "location": {
+          "city": "Sesto San Giovanni",
+          "region": "Lombardia",
+          "country": "it",
+          "remote": false,
+          "hybrid": false,
+          "postalCode": "20099",
+          "fullLocation": "Sesto San Giovanni, Lombardia, Italy"
+        },
+        "industry": {
+          "id": "food_production",
+          "label": "Food Production"
+        },
+        "department": {
+          "id": "1",
+          "label": "Supply Chain"
+        },
+        "function": {
+          "id": "marketing",
+          "label": "Marketing"
+        },
+        "typeOfEmployment": {
+          "id": "permanent",
+          "label": "Full-time"
+        },
+        "experienceLevel": {
+          "id": "mid_senior_level",
+          "label": "Mid-Senior Level"
+        },
+        "customField": [],
+        "visibility": "PUBLIC",
+        "ref": "https://api.smartrecruiters.com/v1/companies/NavigliFoods/postings/744000090000003",
+        "language": {
+          "code": "it",
+          "label": "Italiano"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://duomobank.wd3.myworkdayjobs.com/wday/cxs/duomobank/External/job/Roma/Credit-Risk-Analyst_R-1002",
+    "body": null
+  },
+  "status": 200,
+  "json": {
+    "jobPostingInfo": {
+      "id": "abc123",
+      "title": "Credit Risk Analyst",
+      "jobDescription": "<p>...</p>",
+      "location": "Roma",
+      "additionalLocations": [
+        "Milano - Piazza Gae Aulenti"
+      ],
+      "postedOn": "Posted Yesterday",
+      "startDate": "2026-11-26",
+      "timeType": "Full time",
+      "jobReqId": "R-1002",
+      "jobPostingId": "Credit-Risk-Analyst_R-1002",
+      "externalUrl": "https://duomobank.wd3.myworkdayjobs.com/External/job/Roma/Credit-Risk-Analyst_R-1002",
+      "remoteType": "Hybrid"
+    },
+    "hiringOrganization": {
+      "name": "Duomo Bank S.p.A."
+    }
+  }
+}

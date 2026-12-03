@@ -1,0 +1,65 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://boards-api.greenhouse.io/v1/boards/isolaai/jobs?content=true",
+    "body": null
+  },
+  "status": 200,
+  "json": {
+    "jobs": [
+      {
+        "id": 5022001,
+        "internal_job_id": 5021001,
+        "title": "ML Engineer",
+        "updated_at": "2026-11-20T10:00:00-05:00",
+        "first_published": "2026-11-15T09:00:00Z",
+        "requisition_id": "REQ-5022001",
+        "location": {
+          "name": "Torino, Italy"
+        },
+        "absolute_url": "https://boards.greenhouse.io/isolaai/jobs/5022001",
+        "metadata": null,
+        "company_name": "Isola AI",
+        "language": "en",
+        "content": "&lt;p&gt;Job description&lt;/p&gt;",
+        "departments": [
+          {
+            "id": 1,
+            "name": "Research",
+            "child_ids": [],
+            "parent_id": null
+          }
+        ],
+        "offices": []
+      },
+      {
+        "id": 5022002,
+        "internal_job_id": 5021002,
+        "title": "Research Scientist",
+        "updated_at": "2026-11-20T10:00:00-05:00",
+        "first_published": "2026-11-15T09:00:00Z",
+        "requisition_id": "REQ-5022002",
+        "location": {
+          "name": "Milanofiori, Assago"
+        },
+        "absolute_url": "https://boards.greenhouse.io/isolaai/jobs/5022002",
+        "metadata": null,
+        "company_name": "Isola AI",
+        "language": "en",
+        "content": "&lt;p&gt;Job description&lt;/p&gt;",
+        "departments": [
+          {
+            "id": 1,
+            "name": "Research",
+            "child_ids": [],
+            "parent_id": null
+          }
+        ],
+        "offices": []
+      }
+    ],
+    "meta": {
+      "total": 2
+    }
+  }
+}

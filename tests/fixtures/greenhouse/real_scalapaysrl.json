@@ -1,0 +1,94 @@
+{
+  "_source": "real response, captured 2026-12-03, trimmed (3 jobs, content cut to 80 chars)",
+  "request": {
+    "method": "GET",
+    "url": "https://boards-api.greenhouse.io/v1/boards/scalapaysrl/jobs?content=true",
+    "body": null
+  },
+  "status": 200,
+  "json": {
+    "jobs": [
+      {
+        "id": 4905135101,
+        "title": "Account Manager",
+        "absolute_url": "https://job-boards.eu.greenhouse.io/scalapaysrl/jobs/4905135101",
+        "location": {
+          "name": "Milan, Italy"
+        },
+        "updated_at": "2026-10-08T06:48:36-04:00",
+        "first_published": "2026-06-22T10:07:30-04:00",
+        "requisition_id": "281",
+        "company_name": "Scalapay",
+        "departments": [
+          {
+            "id": 4019100101,
+            "name": "Account Management"
+          }
+        ],
+        "offices": [
+          {
+            "id": 4009355101,
+            "name": "Milan",
+            "location": "Milan, Italy"
+          }
+        ],
+        "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;/p&gt;\n&lt;p&gt;&lt;stro"
+      },
+      {
+        "id": 5049746101,
+        "title": "Customer Service Specialist - Fixed-term 12-months",
+        "absolute_url": "https://job-boards.eu.greenhouse.io/scalapaysrl/jobs/5049746101",
+        "location": {
+          "name": "Milan, Italy"
+        },
+        "updated_at": "2026-11-26T12:38:15-05:00",
+        "first_published": "2026-11-26T12:37:45-05:00",
+        "requisition_id": "307",
+        "company_name": "Scalapay",
+        "departments": [
+          {
+            "id": 4019109101,
+            "name": "Customer Care"
+          }
+        ],
+        "offices": [
+          {
+            "id": 4009355101,
+            "name": "Milan",
+            "location": "Milan, Italy"
+          }
+        ],
+        "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;/p&gt;\n&lt;p&gt;&lt;stro"
+      },
+      {
+        "id": 4990112101,
+        "title": "2 x Full Stack Software Engineer - JavaScript Environment",
+        "absolute_url": "https://job-boards.eu.greenhouse.io/scalapaysrl/jobs/4990112101",
+        "location": {
+          "name": "Wollongong, New South Wales, Australia"
+        },
+        "updated_at": "2026-10-14T00:36:11-04:00",
+        "first_published": "2026-10-08T00:01:55-04:00",
+        "requisition_id": "298",
+        "company_name": "Scalapay",
+        "departments": [
+          {
+            "id": 4019113101,
+            "name": "Engineering"
+          }
+        ],
+        "offices": [
+          {
+            "id": 4009359101,
+            "name": "Wollongong",
+            "location": "Wollongong, New South Wales, Australia"
+          }
+        ],
+        "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;/p&gt;\n&lt;p&gt;&lt;stro"
+      }
+    ],
+    "meta": {
+      "total": 3
+    }
+  }
+}
