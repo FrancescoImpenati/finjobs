@@ -6,7 +6,7 @@ fields the live APIs actually return.
 from datetime import timezone
 
 from ingest.adapters import get_adapter
-from ingest.config import GreenhouseCompany
+from ingest.config import GreenhouseCompany, WorkdayCompany
 from ingest.location import matches_city
 
 ADYEN = GreenhouseCompany(name="Adyen", slug="adyen", ats="greenhouse", board="adyen")
@@ -35,3 +35,22 @@ def test_greenhouse_eu_board_served_by_global_api(client):
     jobs = get_adapter("greenhouse", client).run(SCALAPAY)
     assert _milan(jobs) == {"4905135101", "5049746101"}
     assert all(str(j.url).startswith("https://job-boards.eu.greenhouse.io/scalapaysrl/") for j in jobs)
+
+
+BLACKROCK = WorkdayCompany(
+    name="BlackRock", slug="blackrock", ats="workday",
+    host="blackrock.wd1.myworkdayjobs.com", tenant="blackrock", site="BlackRock_Professional",
+)
+
+
+def test_workday_blackrock_real(client):
+    jobs = {j.external_id: j for j in get_adapter("workday", client).run(BLACKROCK)}
+    assert set(jobs) == {"R267397", "R267239", "R267430"}
+    # "2 Locations" is resolved through the detail endpoint
+    assert jobs["R267430"].locations == ["Edinburgh, Scotland", "London, Greater London"]
+    assert jobs["R267430"].posted_at.date().isoformat() == "2026-12-09"  # detail startDate
+    assert str(jobs["R267239"].url) == (
+        "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional"
+        "/job/London-Greater-London/VP--Trading-Product-Manager_R267239"
+    )
+    assert not any(matches_city(j.locations, "milano") for j in jobs.values())

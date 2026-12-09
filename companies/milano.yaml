@@ -22,6 +22,16 @@ companies:
     board: scalapaysrl
     note: "verified live 2026-12-03: 11 jobs, 8 in Milan; EU board, served by the global API"
 
+  - name: BlackRock
+    slug: blackrock
+    ats: workday
+    host: blackrock.wd1.myworkdayjobs.com
+    tenant: blackrock
+    site: BlackRock_Professional
+    note: >-
+      verified live 2026-12-09: 253 jobs, none in Milan that day. Experienced hires only;
+      graduate programmes run on Oleeo (blackrock.tal.net), not covered here.
+
   - name: Visa
     slug: visa
     ats: smartrecruiters

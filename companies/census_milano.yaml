@@ -88,10 +88,11 @@
 
 - name: BlackRock
   sector: asset management
-  platform: radancy
-  evidence: careers.blackrock.com/.../45831/<id>; requisitions "R..." suggest Workday behind
-  confidence: url
-  adapter: todo
+  platform: workday
+  keys: {host: blackrock.wd1.myworkdayjobs.com, tenant: blackrock, site: BlackRock_Professional}
+  evidence: careers.blackrock.com (Radancy) links "Apply" to Workday; graduate programmes go to blackrock.tal.net (Oleeo)
+  confidence: verified
+  adapter: ready
 
 - name: ING Italia
   sector: banking
@@ -114,16 +115,25 @@
   confidence: url
   adapter: todo
 
-- name: Generali
-  sector: insurance
-  platform: unknown
-  evidence: generali.com/work-with-us/join-us/job-search links to a recruiting platform not visible in the page
-  confidence: unknown
+- name: Generali (Italia, Asset Management, GOSP)
+  sector: insurance / asset management
+  platform: proprietary (Go Generali)
+  evidence: >-
+    corporate.generali.it/lavora-con-noi -> gogenerali.com/home/jobs. JSON API
+    /rest-api/talent-farm-mediator/get-available-jobs-from-ats?fromRecord=0&numRecords=N&jobTypes=<category>,
+    after an anonymous login (/anonymous-login). Fields: contestId, title, primaryLocation,
+    secondaryLocations, companyName, categories (Finance, Investments, ...), currentStatusDate.
+    Some postings state the gross salary range.
+  confidence: verified
   adapter: todo
 
 - name: Mediobanca
   sector: investment banking
-  platform: unknown
-  evidence: mediobanca.com/en/work-with-us/open-positions.html loads the list from elsewhere
-  confidence: unknown
+  platform: inrecruiting (Zucchetti)
+  evidence: >-
+    the open-positions page loads mediobanca.intervieweb.it/annunci.php?lang=it&d=mediobanca.com&k=<public key>&format=json_en:
+    a JSON list (18 postings on 2026-12-09, most in Milan) with title, city, function,
+    published, expires, url, salary. It also carries the recruiter's name (vacancy_owner):
+    drop it. inRecruiting is common among Italian employers, so one adapter covers many.
+  confidence: verified
   adapter: todo

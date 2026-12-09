@@ -43,7 +43,7 @@ def test_load_synthetic_yaml():
 def test_load_real_milano_yaml():
     cfg = load_companies(ROOT / "companies" / "milano.yaml")
     active = {c.slug for c in cfg.companies if c.active}
-    assert active == {"adyen", "scalapay"}
+    assert active == {"adyen", "scalapay", "blackrock"}
     assert all(c.note for c in cfg.companies if not c.active)  # inactive entries say why
 
 
@@ -51,7 +51,8 @@ def test_cli_skips_inactive(client):
     from ingest import cli
 
     result = cli.run("milano", ROOT / "companies" / "milano.yaml", client)
-    assert set(result["stats"]) == {"adyen", "scalapay"}
+    assert set(result["stats"]) == {"adyen", "scalapay", "blackrock"}
+    assert result["stats"]["blackrock"] == {"fetched": 3, "kept": 0}
     assert result["stats"]["adyen"] == {"fetched": 3, "kept": 2}
     assert result["stats"]["scalapay"] == {"fetched": 3, "kept": 2}
     assert result["errors"] == []

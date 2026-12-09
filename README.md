@@ -20,9 +20,9 @@ python -m ingest run --city milano    # writes out/jobs.json
 
 | Phase | State |
 | --- | --- |
-| 0 · Census | `companies/census_milano.yaml`: 17 employers, platform per career site |
-| 1 · Adapters | Greenhouse (verified on real responses), Lever, SmartRecruiters, Workday (synthetic fixtures only) |
-| Active companies | Adyen, Scalapay. Visa and Qonto listed but inactive, with the reason in `note` |
+| 0 · Census | `companies/census_milano.yaml`: 17 employers, platform per career site (Generali and Mediobanca found 2026-12-09) |
+| 1 · Adapters | Greenhouse and Workday verified on real responses; Lever and SmartRecruiters on synthetic fixtures |
+| Active companies | Adyen, Scalapay, BlackRock. Visa and Qonto listed but inactive, with the reason in `note` |
 
-Next: confirm one Workday tenant of a finance employer, then the adapters for the banks
-(Oracle Recruiting Cloud, SuccessFactors, Avature, Radancy). See `CLAUDE.md`.
+Next: an inRecruiting adapter (Mediobanca and many Italian employers), then Go Generali,
+Oracle Recruiting Cloud, SuccessFactors, Avature. See `CLAUDE.md`.

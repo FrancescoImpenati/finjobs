@@ -1,0 +1,29 @@
+{
+  "_source": "real response, captured 2026-12-09, trimmed (jobDescription and other fields removed)",
+  "request": {
+    "method": "GET",
+    "url": "https://blackrock.wd1.myworkdayjobs.com/wday/cxs/blackrock/BlackRock_Professional/job/Edinburgh-Scotland/Associate--Technology-Enablement-Strategist_R267430",
+    "body": null
+  },
+  "status": 200,
+  "json": {
+    "jobPostingInfo": {
+      "id": "5f9a827582931001523b2c7812ac0000",
+      "title": "Associate, Technology Enablement Strategist",
+      "location": "Edinburgh, Scotland",
+      "additionalLocations": [
+        "London, Greater London"
+      ],
+      "postedOn": "Posted Today",
+      "startDate": "2026-12-09",
+      "timeType": "Full time",
+      "jobReqId": "R267430",
+      "country": {
+        "descriptor": "United Kingdom",
+        "id": "29247e57dbaf46fb855b224e03170bc7"
+      },
+      "externalUrl": "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional/job/Edinburgh-Scotland/Associate--Technology-Enablement-Strategist_R267430"
+    },
+    "userAuthenticated": false
+  }
+}

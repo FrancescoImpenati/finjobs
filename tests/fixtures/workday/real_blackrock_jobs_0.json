@@ -1,0 +1,46 @@
+{
+  "_source": "real response, captured 2026-12-09, trimmed (3 of 253 postings, facets removed)",
+  "request": {
+    "method": "POST",
+    "url": "https://blackrock.wd1.myworkdayjobs.com/wday/cxs/blackrock/BlackRock_Professional/jobs",
+    "body": "{\"appliedFacets\": {}, \"limit\": 20, \"offset\": 0, \"searchText\": \"\"}"
+  },
+  "status": 200,
+  "json": {
+    "total": 3,
+    "jobPostings": [
+      {
+        "title": "Administrative Business Partner, Portfolio Management Group (PMG)",
+        "externalPath": "/job/New-York-NY/Administrative-Business-Partner--Portfolio-Management-Group--PMG-_R267397",
+        "timeType": "Full time",
+        "locationsText": "New York, NY",
+        "postedOn": "Posted Today",
+        "bulletFields": [
+          "R267397"
+        ]
+      },
+      {
+        "title": "VP, Trading Product Manager",
+        "externalPath": "/job/London-Greater-London/VP--Trading-Product-Manager_R267239",
+        "timeType": "Full time",
+        "locationsText": "London, Greater London",
+        "postedOn": "Posted Today",
+        "bulletFields": [
+          "R267239"
+        ]
+      },
+      {
+        "title": "Associate, Technology Enablement Strategist",
+        "externalPath": "/job/Edinburgh-Scotland/Associate--Technology-Enablement-Strategist_R267430",
+        "timeType": "Full time",
+        "locationsText": "2 Locations",
+        "postedOn": "Posted Today",
+        "bulletFields": [
+          "R267430"
+        ]
+      }
+    ],
+    "facets": [],
+    "userAuthenticated": false
+  }
+}
