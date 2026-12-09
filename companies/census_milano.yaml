@@ -3,9 +3,11 @@
 # company into companies/milano.yaml.
 #
 # confidence:  verified = API called and answered with jobs
+#              page     = seen in the live career site (links, scripts, network calls);
+#                         API not called yet
 #              url      = inferred from the career-site URL pattern
 #              unknown  = to check in DevTools (Network > Fetch/XHR)
-# adapter:     ready | todo (platform has no adapter yet)
+# adapter:     ready | todo (platform has no adapter yet) | none (no usable source)
 
 - name: Adyen
   sector: payments
@@ -61,8 +63,11 @@
 - name: Intesa Sanpaolo
   sector: banking
   platform: successfactors
-  evidence: jobs.intesasanpaolo.com/job/<City>-<Title>/<id>/ and /go/ pages
-  confidence: url
+  evidence: >-
+    jobs.intesasanpaolo.com loads assets from rmkcdn.successfactors.com (Recruiting
+    Marketing). Search: /search/?q=&locationsearch=&optionsFacetsDD_*; job pages
+    /job/<City>-<Title>/<id>/. Eurizon Capital posts on the same portal.
+  confidence: page
   adapter: todo
 
 - name: UniCredit
@@ -71,6 +76,7 @@
   evidence: careers.unicredit.eu/<locale>/jobsuche/JobDetail/<title>/<id>
   confidence: url
   adapter: todo
+  open_question: job pages list the recruiter's name and email; the adapter must drop them
 
 - name: Deloitte Italia
   sector: consulting (FS)
@@ -137,3 +143,151 @@
     drop it. inRecruiting is common among Italian employers, so one adapter covers many.
   confidence: verified
   adapter: todo
+
+# --- Tier 1 census, 2026-12-09 -------------------------------------------------------
+
+- name: Bank of America
+  sector: investment banking
+  platform: workday
+  keys: {host: ghr.wd1.myworkdayjobs.com, tenant: ghr, site: lateral-us}
+  evidence: >-
+    careers.bankofamerica.com is its own front end: /services/jobssearchservlet?start=0&rows=N
+    &search=getAllJobs answers JSON (jobsList, totalMatches: 2038 on 2026-12-09). "Apply" goes
+    to Workday ghr.wd1 (experienced); campus roles go to bankcampuscareers.tal.net (Oleeo).
+  confidence: page
+  adapter: todo
+
+- name: Barclays
+  sector: investment banking
+  platform: workday
+  keys: {host: barclays.wd3.myworkdayjobs.com, tenant: barclays, site: External_Career_Site_Barclays}
+  evidence: search.jobs.barclays is a Radancy/TalentBrew site (company 13015) that links to Workday
+  confidence: page
+  adapter: ready
+
+- name: BNP Paribas (CIB Italia)
+  sector: investment banking
+  platform: avature
+  evidence: >-
+    group.bnpparibas/en/careers/all-job-offers/italy lists offers; each offer page carries
+    schema.org JobPosting JSON-LD (addressLocality "Milan") and "Apply" goes to
+    bwelcome.hr.bnpparibas/en_US/externalcareers/JobDetails?jobId=<id> (Avature portal).
+  confidence: page
+  adapter: todo
+
+- name: Deutsche Bank
+  sector: investment banking
+  platform: beesite
+  evidence: >-
+    careers.db.com (Angular) calls api-deutschebank.beesite.de (milch & zucker BeeSite),
+    e.g. /lookup/country/lang/2; job pages #/professional/job/<id>
+  confidence: page
+  adapter: todo
+
+- name: UBS
+  sector: investment banking
+  platform: brassring
+  keys: {partnerid: 25008, siteid_professionals: 5012, siteid_students: 5131}
+  evidence: ubs.com/global/en/careers/search-jobs.html links to jobs.ubs.com/TGnewUI (Kenexa BrassRing)
+  confidence: page
+  adapter: todo
+
+- name: Banco BPM
+  sector: banking
+  platform: inrecruiting (Zucchetti)
+  evidence: >-
+    gruppo.bancobpm.it/persone-e-valori/lavora-con-noi/ sends open positions to LinkedIn and
+    only spontaneous applications to gruppobancobpm.intervieweb.it; its annunci.php answers
+    "Publishing Key not set", so there is no public feed.
+  confidence: page
+  adapter: none
+  open_question: no source we are allowed to fetch (LinkedIn is excluded)
+
+- name: Lazard
+  sector: M&A advisory
+  platform: oracle_recruiting_cloud
+  keys: {host: icbpjb.fa.ocs.oraclecloud.com, sites: [LazardProfessionalCareers, LazardStudentCareers]}
+  evidence: lazard.com/careers links to both Candidate Experience sites
+  confidence: page
+  adapter: todo
+
+- name: Rothschild & Co
+  sector: M&A advisory
+  platform: workday
+  keys: {host: rothschildandco.wd3.myworkdayjobs.com, tenant: rothschildandco, site: Rothschildandco_Lateral}
+  evidence: rothschildandco.com/en/careers/experienced-professionals/vacancies/ lists Workday job links
+  confidence: page
+  adapter: ready
+
+- name: Amundi
+  sector: asset management
+  platform: talentsoft (Cegid)
+  evidence: >-
+    about.amundi.com/our-job-board -> jobs.amundi.com: ASP.NET pages
+    /offre-de-emploi/emploi-<slug>_<id>.aspx, liste-toutes-offres.aspx and RSS feeds at
+    /offre-de-emploi/tous-les-flux-rss.aspx (the Talentsoft pattern). Filter showed Milan (2).
+  confidence: url
+  adapter: todo
+
+- name: Eurizon Capital
+  sector: asset management
+  platform: successfactors
+  evidence: posts on the Intesa Sanpaolo portal jobs.intesasanpaolo.com (field Società)
+  confidence: url
+  adapter: todo
+
+- name: Allianz Italia
+  sector: insurance
+  platform: successfactors
+  evidence: careers.allianz.it links to careers.allianz.com/search/?locationsearch=italy&optionsFacetsDD_*
+  confidence: url
+  adapter: todo
+
+- name: Euronext (Borsa Italiana)
+  sector: market infrastructure
+  platform: workday
+  keys: {host: hrhub.wd3.myworkdayjobs.com, tenant: hrhub, site: Euronext_Career_Page}
+  evidence: >-
+    euronext.com/en/about/careers/open-positions lists offers (4 in Milan on 2026-12-09); each
+    offer page links to Workday, e.g. .../Euronext_Career_Page/job/Milan---Palazzo-Mezzanotte/..._R29512
+  confidence: page
+  adapter: ready
+
+- name: EY
+  sector: consulting (FS)
+  platform: successfactors
+  evidence: careers.ey.com/ey/job/Milano-<Title>-20123/<id>/ ("Apply now »", Requisition ID)
+  confidence: url
+  adapter: todo
+
+- name: KPMG Italia
+  sector: consulting (FS)
+  platform: successfactors
+  evidence: kpmg.com/it/it/careers -> careers.kpmg.it/job/Milano-<Title>/<id>/?locale=it_IT
+  confidence: url
+  adapter: todo
+
+- name: Prometeia
+  sector: consulting (risk / quant)
+  platform: workday
+  keys: {host: prometeia.wd3.myworkdayjobs.com, tenant: prometeia}
+  evidence: job aggregators link "Apply" to prometeia.wd3.myworkdayjobs.com
+  confidence: url
+  adapter: ready
+  open_question: Workday site name still to find
+
+- name: PwC Italia
+  sector: consulting (FS)
+  platform: workday
+  evidence: >-
+    jobs-it.pwc.com is a Phenom site (/it/en/search-results, /it/en/job/<id>WD/<title>);
+    the privacy policy names Workday as the recruiting platform
+  confidence: url
+  adapter: todo
+
+- name: Banca d'Italia
+  sector: central bank
+  platform: none (public competitions)
+  evidence: bancaditalia.it, Lavorare in Banca d'Italia > Concorsi aperti; also Gazzetta Ufficiale
+  confidence: url
+  adapter: none
