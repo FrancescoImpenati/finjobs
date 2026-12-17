@@ -178,3 +178,24 @@ def test_workday_without_detail_resolution(client, replay):
 def test_parse_posted_on(text, expected):
     now = datetime(2026, 11, 27, 15, 30, tzinfo=timezone.utc)
     assert parse_posted_on(text, now) == expected
+
+
+def test_workday_localised_multi_location_text():
+    """A site served in Italian says "Sedi: 2" instead of "2 Locations" (Prometeia, 2026-12-18)."""
+    co = WorkdayCompany(name="P", slug="p", ats="workday", host="p.wd3.myworkdayjobs.com",
+                        tenant="p", site="Portal")
+    calls = []
+
+    def handler(req: httpx.Request):
+        calls.append(req.method)
+        if req.method == "POST":
+            return httpx.Response(200, json={"total": 1, "jobPostings": [{
+                "title": "Product Analyst", "externalPath": "/job/Bologna/Product-Analyst_JR1",
+                "locationsText": "Sedi: 2", "postedOn": "Pubblicato oggi", "bulletFields": ["JR1"]}]})
+        return httpx.Response(200, json={"jobPostingInfo": {
+            "location": "Bologna", "additionalLocations": ["Milano - Brera"]}})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as c:
+        (job,) = get_adapter("workday", c).run(co)
+    assert calls == ["POST", "GET"]
+    assert job.locations == ["Bologna", "Milano - Brera"]

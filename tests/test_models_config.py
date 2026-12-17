@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+import yaml
 from pydantic import ValidationError
 
 from ingest.config import WorkdayCompany, load_companies
@@ -43,14 +44,25 @@ def test_load_synthetic_yaml():
 def test_load_real_milano_yaml():
     cfg = load_companies(ROOT / "companies" / "milano.yaml")
     active = {c.slug for c in cfg.companies if c.active}
-    assert active == {"adyen", "scalapay", "blackrock"}
+    assert {"adyen", "scalapay", "blackrock", "euronext", "deutsche-bank", "prometeia"} <= active
+    assert not active & {"visa", "qonto", "franklin-templeton", "bank-of-america"}
     assert all(c.note for c in cfg.companies if not c.active)  # inactive entries say why
+    # every active Workday entry records when its tenant and site were checked live
+    assert all("verified live" in (c.note or "") for c in cfg.companies
+               if c.active and c.ats == "workday")
 
 
-def test_cli_skips_inactive(client):
+def test_cli_skips_inactive(client, tmp_path):
+    """Run the CLI on the real entries that have fixtures, plus the inactive ones."""
     from ingest import cli
 
-    result = cli.run("milano", ROOT / "companies" / "milano.yaml", client)
+    real = yaml.safe_load((ROOT / "companies" / "milano.yaml").read_text(encoding="utf-8"))
+    keep = {"adyen", "scalapay", "blackrock", "visa", "qonto"}
+    real["companies"] = [c for c in real["companies"] if c["slug"] in keep]
+    path = tmp_path / "milano.yaml"
+    path.write_text(yaml.safe_dump(real), encoding="utf-8")
+
+    result = cli.run("milano", path, client)
     assert set(result["stats"]) == {"adyen", "scalapay", "blackrock"}
     assert result["stats"]["blackrock"] == {"fetched": 3, "kept": 0}
     assert result["stats"]["adyen"] == {"fetched": 3, "kept": 2}

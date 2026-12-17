@@ -11,8 +11,9 @@ Quirks:
 - `limit` above 20 is rejected by many tenants.
 - `total` is reliable only on the first page (later pages often report 0), so we
   read it once from the first page.
-- When a posting has several sites, `locationsText` is just "N Locations". We then
-  call the detail endpoint so the city filter sees the real sites.
+- When a posting has several sites, `locationsText` is just "N Locations" (or, on a site
+  served in Italian, "Sedi: N"). We then call the detail endpoint so the city filter
+  sees the real sites.
 - `postedOn` is relative text ("Posted 3 Days Ago"). We turn it into a date
   measured from fetch time, and use the detail endpoint's `startDate` when we have it.
 """
@@ -28,7 +29,8 @@ from ingest.http import request_json
 from ingest.models import Job, RawJob
 
 PAGE = 20
-_MULTI = re.compile(r"^\s*\d+\s+(locations|sedi|standorte|sites)\s*$", re.I)
+_WORDS = r"(?:locations|sedi|standorte|sites|emplacements|ubicaciones)"
+_MULTI = re.compile(rf"^\s*(?:\d+\s+{_WORDS}|{_WORDS}\s*:\s*\d+)\s*$", re.I)
 _DAYS = re.compile(r"(\d+)\+?\s+days?\s+ago", re.I)
 
 

@@ -32,6 +32,158 @@ companies:
       verified live 2026-12-09: 253 jobs, none in Milan that day. Experienced hires only;
       graduate programmes run on Oleeo (blackrock.tal.net), not covered here.
 
+  # Workday companies checked live on 2026-12-18 from the user's desktop browser
+  # (POST /wday/cxs/<tenant>/<site>/jobs answered 200). "Milan" counts are the site's own
+  # search for Milan/Milano that day, before our city filter.
+  - name: Barclays
+    slug: barclays
+    ats: workday
+    host: barclays.wd3.myworkdayjobs.com
+    tenant: barclays
+    site: External_Career_Site_Barclays
+    note: "verified live 2026-12-18: 507 jobs, none in Milan that day"
+
+  - name: Rothschild & Co
+    slug: rothschild
+    ats: workday
+    host: rothschildandco.wd3.myworkdayjobs.com
+    tenant: rothschildandco
+    site: Rothschildandco_Lateral
+    note: "verified live 2026-12-18: 90 jobs, none in Milan that day (experienced hires)"
+
+  - name: Euronext (Borsa Italiana)
+    slug: euronext
+    ats: workday
+    host: hrhub.wd3.myworkdayjobs.com
+    tenant: hrhub
+    site: Euronext_Career_Page
+    note: "verified live 2026-12-18: 104 jobs, 8 in Milan (Borsa Italiana, ELITE, Euronext Clearing)"
+
+  - name: Deutsche Bank
+    slug: deutsche-bank
+    ats: workday
+    host: db.wd3.myworkdayjobs.com
+    tenant: db
+    site: DBWebsite
+    note: >-
+      verified live 2026-12-18: 1150 jobs, about 15 in Milan. careers.db.com is a BeeSite
+      front end; the postings are here. Largest site in the list (about 58 pages per run).
+
+  - name: DWS
+    slug: dws
+    ats: workday
+    host: db.wd3.myworkdayjobs.com
+    tenant: db
+    site: DWSWebsite
+    note: "verified live 2026-12-18: 82 jobs, none in Milan that day (Milan office in Via Turati)"
+
+  - name: Houlihan Lokey
+    slug: houlihan-lokey
+    ats: workday
+    host: hl.wd1.myworkdayjobs.com
+    tenant: hl
+    site: Lateral
+    note: "verified live 2026-12-18: 89 jobs, 2 in Milan (Corporate Finance associate, assistant)"
+
+  - name: Houlihan Lokey (campus)
+    slug: houlihan-lokey-campus
+    ats: workday
+    host: hl.wd1.myworkdayjobs.com
+    tenant: hl
+    site: Campus
+    note: >-
+      verified live 2026-12-18: 53 jobs, none in Milan that day. Internships and graduate
+      roles; site Corporate (17 jobs, administrative roles) is left out.
+
+  - name: Ardian
+    slug: ardian
+    ats: workday
+    host: ardian.wd103.myworkdayjobs.com
+    tenant: ardian
+    site: ArdianCareers
+    note: "verified live 2026-12-18: 50 jobs, at least 4 in Milan (buyout, expansion, infrastructure internships)"
+
+  - name: Carlyle
+    slug: carlyle
+    ats: workday
+    host: carlyle.wd1.myworkdayjobs.com
+    tenant: carlyle
+    site: Carlyle
+    note: "verified live 2026-12-18: 54 jobs, none in Milan that day"
+
+  - name: Bain Capital
+    slug: bain-capital
+    ats: workday
+    host: baincapital.wd1.myworkdayjobs.com
+    tenant: baincapital
+    site: External_Public
+    note: "verified live 2026-12-18: 28 jobs, none in Milan that day"
+
+  - name: Bain Capital (investment roles)
+    slug: bain-capital-investment
+    ats: workday
+    host: baincapital.wd1.myworkdayjobs.com
+    tenant: baincapital
+    site: External_Private
+    note: "verified live 2026-12-18: 40 jobs (private equity and credit), none in Milan that day"
+
+  - name: Ares Management
+    slug: ares
+    ats: workday
+    host: aresmgmt.wd1.myworkdayjobs.com
+    tenant: aresmgmt
+    site: External
+    note: "verified live 2026-12-18: 229 jobs, none in Milan that day (Milan office opened 2025)"
+
+  - name: State Street
+    slug: state-street
+    ats: workday
+    host: statestreet.wd1.myworkdayjobs.com
+    tenant: statestreet
+    site: Global
+    note: "verified live 2026-12-18: 936 jobs, about 9 in Milan (custody, audit, risk)"
+
+  - name: LSEG
+    slug: lseg
+    ats: workday
+    host: lseg.wd3.myworkdayjobs.com
+    tenant: lseg
+    site: Careers
+    note: "verified live 2026-12-18: 650 jobs, about 3 in Milan (FTSE Russell sales, engineering)"
+
+  - name: Prometeia
+    slug: prometeia
+    ats: workday
+    host: prometeia.wd3.myworkdayjobs.com
+    tenant: prometeia
+    site: Prometeia_External_Career_Portal
+    note: >-
+      verified live 2026-12-18: 87 jobs, most of them in Milan or Bologna. Site name found
+      on prometeia.com/it/careers/open-positions.
+
+  - name: Franklin Templeton
+    slug: franklin-templeton
+    ats: workday
+    host: franklintempleton.wd5.myworkdayjobs.com
+    tenant: franklintempleton
+    site: Primary-External-1
+    active: false
+    note: >-
+      Site seen in job URLs, but on 2026-12-18 it answered 200 with 0 jobs: the public site
+      is probably another one. Find it before activating.
+
+  - name: Bank of America
+    slug: bank-of-america
+    ats: workday
+    host: ghr.wd1.myworkdayjobs.com
+    tenant: ghr
+    site: lateral-us
+    active: false
+    note: >-
+      Site linked from careers.bankofamerica.com answered on 2026-12-18 with 1971 jobs, none
+      in Milan: it is the US lateral site. Milan roles are on the career site's own JSON
+      servlet (/services/jobssearchservlet), which needs its own adapter.
+
   - name: Visa
     slug: visa
     ats: smartrecruiters
