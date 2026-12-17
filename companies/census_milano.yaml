@@ -33,11 +33,13 @@
 
 - name: Qonto
   sector: fintech
-  platform: lever
-  keys: {site: qonto}
+  platform: ashby
+  keys: {board: qonto}
+  evidence: >-
+    jobs.ashbyhq.com/qonto lists roles that include Milan (seen 2026-12-17); the old Lever
+    board api.lever.co/v0/postings/qonto was empty on 2026-12-03, so Qonto moved to Ashby.
   confidence: url
-  adapter: ready
-  open_question: Lever API returned no postings on 2026-12-03
+  adapter: todo
 
 - name: Satispay
   sector: fintech
@@ -177,12 +179,14 @@
 
 - name: Deutsche Bank
   sector: investment banking
-  platform: beesite
+  platform: workday
+  keys: {host: db.wd3.myworkdayjobs.com, tenant: db, site: DBWebsite}
   evidence: >-
-    careers.db.com (Angular) calls api-deutschebank.beesite.de (milch & zucker BeeSite),
-    e.g. /lookup/country/lang/2; job pages #/professional/job/<id>
-  confidence: page
-  adapter: todo
+    careers.db.com (Angular) calls api-deutschebank.beesite.de (milch & zucker BeeSite) for
+    lookups, e.g. /lookup/country/lang/2; the postings themselves are on Workday
+    db.wd3.myworkdayjobs.com/DBWebsite (DWS uses site DWSWebsite on the same tenant).
+  confidence: url
+  adapter: ready
 
 - name: UBS
   sector: investment banking
@@ -291,3 +295,377 @@
   evidence: bancaditalia.it, Lavorare in Banca d'Italia > Concorsi aperti; also Gazzetta Ufficiale
   confidence: url
   adapter: none
+
+# --- Tier 2 census, 2026-12-10/17 (partial: see the Universo sheet for the rest) ------
+
+- name: Crédit Agricole CIB
+  sector: Dealer & banche estere
+  platform: talentsoft (Cegid)
+  evidence: >-
+    job pages casa-cacib-recrute.talent-soft.com/job/job-<slug>_<id>.aspx, Milan VIE and
+    permanent roles
+  confidence: url
+  adapter: todo
+
+- name: HSBC Continental Europe
+  sector: Dealer & banche estere
+  platform: successfactors
+  evidence: >-
+    apply.careers.hsbc.com/job/Milan-<Title>-Mila-20121/<id>/ (2026); older
+    mycareer.hsbc.com/.../PipelineDetail/ is Avature
+  confidence: url
+  adapter: todo
+
+- name: Jefferies
+  sector: Dealer & banche estere
+  platform: oracle_recruiting_cloud
+  evidence: >-
+    jefferies.com/careers links careers.jefferies.com/#en/sites/CX_1; students on
+    jefferies.tal.net (Oleeo)
+  confidence: page
+  adapter: todo
+
+- name: Natixis CIB
+  sector: Dealer & banche estere
+  platform: unknown
+  evidence: recrutement.natixis.com is a JavaScript app titled BPCE
+  confidence: unknown
+  adapter: todo
+
+- name: Nomura
+  sector: Dealer & banche estere
+  platform: successfactors
+  evidence: careers.nomura.com/Nomura/job/Milan-<Title>-20121/<id>
+  confidence: url
+  adapter: todo
+
+- name: Société Générale (CIB)
+  sector: Dealer & banche estere
+  platform: unknown
+  evidence: >-
+    careers.societegenerale.com/en/job-offers/<slug>-<ref>-en; the Apply target is not in
+    the page HTML
+  confidence: unknown
+  adapter: todo
+
+- name: Banca Ifis
+  sector: Banche italiane
+  platform: unknown
+  evidence: >-
+    posizioniaperte.bancaifis.it/annunci-lavoro/job-details?JobID=<id>; 8 Milan postings on
+    page 1 (2026-12-09)
+  confidence: unknown
+  adapter: todo
+
+- name: Banca Monte dei Paschi di Siena
+  sector: Banche italiane
+  platform: taleo
+  evidence: lavoraconnoi.mps.it/careersection/ex/joblist.ftl in 2018-2019 job notices
+  confidence: url
+  adapter: todo
+
+- name: BFF Bank
+  sector: Banche italiane
+  platform: altamira?
+  evidence: careers.bff.com/jobs.php?lan=en lists Milan jobs
+  confidence: url
+  adapter: todo
+
+- name: BNL BNP Paribas
+  sector: Banche italiane
+  platform: avature
+  evidence: >-
+    BNL offers are published on group.bnpparibas/en/careers/job-offer/bnl-bnp-paribas-...
+    (same flow as BNP CIB)
+  confidence: url
+  adapter: todo
+
+- name: BPER Banca
+  sector: Banche italiane
+  platform: oracle_recruiting_cloud
+  keys: {host: fa-ewnv-saasfaprod1.fa.ocs.oraclecloud.com, site: BPER-Lavora-Con-Noi}
+  evidence: group.bper.it/careers/lavora-con-noi links the Candidate Experience site
+  confidence: page
+  adapter: todo
+
+- name: Crédit Agricole Italia
+  sector: Banche italiane
+  platform: talentsoft (Cegid)
+  evidence: >-
+    credit-agricole.it/carriere/lavora-con-noi links jobs.credit-agricole.it/my-account/log-
+    in.aspx
+  confidence: page
+  adapter: todo
+
+- name: Alantra
+  sector: Advisory M&A
+  platform: none
+  evidence: alantra.com/careers has no openings list, only an apply page
+  confidence: page
+  adapter: none
+
+- name: Houlihan Lokey
+  sector: Advisory M&A
+  platform: workday
+  keys: {host: hl.wd1.myworkdayjobs.com, tenant: hl, site: Lateral}
+  evidence: hl.com/careers links hl.wd1.myworkdayjobs.com/Lateral, /Campus, /Corporate
+  confidence: page
+  adapter: ready
+
+- name: Banca Akros
+  sector: Broker & SIM
+  platform: inrecruiting (Zucchetti)
+  evidence: >-
+    bancaakros.it/lavora-con-noi sends to gruppo.bancobpm.it/curriculum and
+    gruppobancobpm.intervieweb.it
+  confidence: page
+  adapter: none
+
+- name: Allianz Global Investors
+  sector: Asset manager
+  platform: successfactors
+  evidence: >-
+    careers.allianz.com/job/Milano-20122/<id>/ with Unit: Allianz Global Investors;
+    /go/Allianz-Global-Investors/5123901/
+  confidence: url
+  adapter: todo
+
+- name: Azimut
+  sector: Asset manager
+  platform: none
+  evidence: azimut-group.com/careers lists no roles, only an unsolicited application
+  confidence: page
+  adapter: none
+
+- name: BNP Paribas Asset Management
+  sector: Asset manager
+  platform: avature
+  evidence: 'group-wide flow: group.bnpparibas offers -> bwelcome.hr.bnpparibas'
+  confidence: url
+  adapter: todo
+
+- name: DWS
+  sector: Asset manager
+  platform: workday
+  keys: {host: db.wd3.myworkdayjobs.com, tenant: db, site: DWSWebsite}
+  evidence: db.wd3.myworkdayjobs.com/DWSWebsite (82 jobs), incl. Milano - Via Turati 25/27
+  confidence: url
+  adapter: ready
+
+- name: Fidelity International
+  sector: Asset manager
+  platform: workday
+  keys: {host: fil.wd3.myworkdayjobs.com, tenant: fil}
+  evidence: >-
+    fil.wd3.myworkdayjobs.com/en-US/fidelitycanada/...;
+    careers.fidelityinternational.com/search-apply/
+  confidence: url
+  adapter: todo
+  open_question: site name for international roles
+
+- name: Fideuram Asset Management SGR
+  sector: Asset manager
+  platform: successfactors?
+  evidence: Intesa Sanpaolo group company; group roles are on jobs.intesasanpaolo.com
+  confidence: unknown
+  adapter: todo
+
+- name: Franklin Templeton
+  sector: Asset manager
+  platform: workday
+  keys: {host: franklintempleton.wd5.myworkdayjobs.com, tenant: franklintempleton, site: Primary-External-1}
+  evidence: >-
+    job URLs franklintempleton.wd5.myworkdayjobs.com/en-US/Primary-External-1/job/...
+  confidence: url
+  adapter: ready
+
+- name: PIMCO
+  sector: Asset manager
+  platform: avature
+  evidence: careers.pimco.com/careers/SearchJobs (Avature portal path)
+  confidence: url
+  adapter: todo
+
+- name: Schroders
+  sector: Asset manager
+  platform: unknown
+  evidence: >-
+    schroders.com Italian 'Lavora con noi' page: no open positions, spontaneous applications
+    by email
+  confidence: unknown
+  adapter: todo
+
+- name: Algebris Investments
+  sector: Credito privato & specialisti
+  platform: none
+  evidence: >-
+    algebris.com/careers: no vacancies; applications by email; openings announced on
+    LinkedIn
+  confidence: page
+  adapter: none
+
+- name: Ares Management
+  sector: Credito privato & specialisti
+  platform: workday
+  keys: {host: aresmgmt.wd1.myworkdayjobs.com, tenant: aresmgmt, site: External}
+  evidence: aresmgmt.wd1.myworkdayjobs.com/External
+  confidence: url
+  adapter: ready
+
+- name: KKR
+  sector: Credito privato & specialisti
+  platform: unknown
+  evidence: kkr.com/careers/career-opportunities loads roles dynamically (Coveo search)
+  confidence: unknown
+  adapter: todo
+
+- name: Capstone Investment Advisors
+  sector: Hedge fund
+  platform: greenhouse
+  evidence: >-
+    capstoneco.com/careers embeds a Greenhouse board (Grnhse.Iframe); investment roles apply
+    via capstoneco.my.site.com/candidates
+  confidence: page
+  adapter: todo
+  open_question: Greenhouse board token not in page HTML
+
+- name: Millennium
+  sector: Hedge fund
+  platform: eightfold
+  evidence: mlp.com/careers links mlp.eightfold.ai/careers?domain=mlp.com
+  confidence: page
+  adapter: todo
+
+- name: Ardian
+  sector: Private equity & infrastrutture
+  platform: workday
+  keys: {host: ardian.wd103.myworkdayjobs.com, tenant: ardian, site: ArdianCareers}
+  evidence: ardian.com/join-us lists 15 Workday jobs incl. one in Milan
+  confidence: page
+  adapter: ready
+
+- name: Bain Capital
+  sector: Private equity & infrastrutture
+  platform: workday
+  keys: {host: baincapital.wd1.myworkdayjobs.com, tenant: baincapital, site: External_Public}
+  evidence: baincapital.wd1.myworkdayjobs.com/External_Public and /External_Private
+  confidence: url
+  adapter: ready
+
+- name: Blackstone
+  sector: Private equity & infrastrutture
+  platform: workday
+  keys: {host: blackstone.wd1.myworkdayjobs.com, tenant: blackstone, site: Blackstone_Campus_Careers}
+  evidence: blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers
+  confidence: url
+  adapter: ready
+  open_question: experienced-hire site name
+
+- name: Carlyle
+  sector: Private equity & infrastrutture
+  platform: workday
+  keys: {host: carlyle.wd1.myworkdayjobs.com, tenant: carlyle, site: Carlyle}
+  evidence: carlyle.com/careers links carlyle.wd1.myworkdayjobs.com/Carlyle
+  confidence: page
+  adapter: ready
+
+- name: Deutsche Bank S.p.A. (Private Bank e Wealth)
+  sector: Private banking & wealth
+  platform: workday
+  keys: {host: db.wd3.myworkdayjobs.com, tenant: db, site: DBWebsite}
+  evidence: >-
+    group jobs on db.wd3.myworkdayjobs.com/DBWebsite; careers.db.com front end calls BeeSite
+  confidence: url
+  adapter: ready
+
+- name: Fideuram – Intesa Sanpaolo Private Banking
+  sector: Private banking & wealth
+  platform: successfactors?
+  evidence: Intesa Sanpaolo group company; group roles are on jobs.intesasanpaolo.com
+  confidence: unknown
+  adapter: todo
+
+- name: FinecoBank
+  sector: Private banking & wealth
+  platform: unknown
+  evidence: careers page finecobank.com/it/online/careers/; openings also on LinkedIn
+  confidence: unknown
+  adapter: todo
+
+- name: J.P. Morgan Private Bank
+  sector: Private banking & wealth
+  platform: oracle_recruiting_cloud
+  evidence: JPMorgan group career site jpmc.fa.oraclecloud.com (CX_1001)
+  confidence: url
+  adapter: todo
+
+- name: Pictet
+  sector: Private banking & wealth
+  platform: unknown
+  evidence: >-
+    pictet.com/careers says applications go only through its dedicated career site; vendor
+    not visible
+  confidence: unknown
+  adapter: todo
+
+- name: UBS Global Wealth Management
+  sector: Private banking & wealth
+  platform: brassring
+  evidence: 'same UBS portal as the Investment Bank: jobs.ubs.com/TGnewUI, partnerid 25008'
+  confidence: page
+  adapter: todo
+
+- name: BNP Paribas Cardif
+  sector: Assicurazioni & riassicurazioni
+  platform: avature
+  evidence: >-
+    bnpparibas.it/it/lavora-con-noi/offerte-di-lavoro lists Cardif roles in Milan; group
+    flow via bwelcome
+  confidence: url
+  adapter: todo
+
+- name: Intesa Sanpaolo Assicurazioni
+  sector: Assicurazioni & riassicurazioni
+  platform: successfactors?
+  evidence: Intesa Sanpaolo group company; group roles are on jobs.intesasanpaolo.com
+  confidence: unknown
+  adapter: todo
+
+- name: BNP Paribas Securities Services
+  sector: Custodia, depositari & post-trade
+  platform: avature
+  evidence: 'group-wide flow: group.bnpparibas offers -> bwelcome.hr.bnpparibas'
+  confidence: url
+  adapter: todo
+
+- name: Société Générale Securities Services
+  sector: Custodia, depositari & post-trade
+  platform: unknown
+  evidence: SGSS Milan roles on careers.societegenerale.com/en/sg_careers_offers_entity/<id>
+  confidence: unknown
+  adapter: todo
+
+- name: State Street
+  sector: Custodia, depositari & post-trade
+  platform: workday
+  keys: {host: statestreet.wd1.myworkdayjobs.com, tenant: statestreet, site: Global}
+  evidence: statestreet.wd1.myworkdayjobs.com/en-US/Global, location facet Milan, Italy (7)
+  confidence: url
+  adapter: ready
+
+- name: LSEG
+  sector: Dati, tech & software
+  platform: workday
+  keys: {host: lseg.wd3.myworkdayjobs.com, tenant: lseg, site: Careers}
+  evidence: lseg.wd3.myworkdayjobs.com/Careers and /Graduate_Careers
+  confidence: url
+  adapter: ready
+
+- name: S&P Global
+  sector: Rating & info creditizie
+  platform: workday
+  keys: {host: spgi.wd5.myworkdayjobs.com, tenant: spgi}
+  evidence: spgi.wd5.myworkdayjobs.com/SPGI_Internal (internal site)
+  confidence: url
+  adapter: todo
+  open_question: external site name

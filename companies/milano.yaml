@@ -49,4 +49,5 @@ companies:
     active: false
     note: >-
       Had Milan roles on jobs.lever.co/qonto, but api.lever.co/v0/postings/qonto returned an
-      empty list on 2026-12-03: the company may have moved to another ATS. Recheck.
+      empty list on 2026-12-03. On 2026-12-17 the roles were on jobs.ashbyhq.com/qonto:
+      reactivate once an Ashby adapter exists.
