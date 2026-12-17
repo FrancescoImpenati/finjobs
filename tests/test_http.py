@@ -20,3 +20,21 @@ def test_recording_transport_roundtrip(tmp_path):
     with httpx.Client(transport=ReplayTransport(load_fixtures(tmp_path))) as c:
         r = c.post("https://x.example/wday/cxs/t/s/jobs", json={"offset": 0, "limit": 20})
     assert r.json() == {"jobs": [{"id": 1}]}
+
+
+def test_recording_transport_keeps_non_json_bodies(tmp_path):
+    """XML feeds (SuccessFactors) are saved as text, so they can be replayed as fixtures."""
+    import json as _json
+
+    import httpx
+
+    from ingest.http import RecordingTransport
+
+    inner = httpx.MockTransport(lambda req: httpx.Response(
+        200, text="<rss><channel/></rss>", headers={"content-type": "text/xml"}))
+    with httpx.Client(transport=RecordingTransport(tmp_path, inner=inner)) as c:
+        c.get("https://jobs.example.com/sitemap.xml")
+    (rec_file,) = tmp_path.iterdir()
+    rec = _json.loads(rec_file.read_text(encoding="utf-8"))
+    assert rec["json"] is None
+    assert rec["text"] == "<rss><channel/></rss>" and rec["content_type"] == "text/xml"

@@ -69,8 +69,9 @@
     jobs.intesasanpaolo.com loads assets from rmkcdn.successfactors.com (Recruiting
     Marketing). Search: /search/?q=&locationsearch=&optionsFacetsDD_*; job pages
     /job/<City>-<Title>/<id>/. Eurizon Capital posts on the same portal.
-  confidence: page
-  adapter: todo
+    The job feed /sitemap.xml answered on 2026-12-18 with 239 jobs (56 in Milan).
+  confidence: verified
+  adapter: ready
 
 - name: UniCredit
   sector: banking
@@ -238,14 +239,14 @@
   platform: successfactors
   evidence: posts on the Intesa Sanpaolo portal jobs.intesasanpaolo.com (field Società)
   confidence: url
-  adapter: todo
+  adapter: ready
 
 - name: Allianz Italia
   sector: insurance
   platform: successfactors
   evidence: careers.allianz.it links to careers.allianz.com/search/?locationsearch=italy&optionsFacetsDD_*
   confidence: url
-  adapter: todo
+  adapter: ready
 
 - name: Euronext (Borsa Italiana)
   sector: market infrastructure
@@ -262,14 +263,14 @@
   platform: successfactors
   evidence: careers.ey.com/ey/job/Milano-<Title>-20123/<id>/ ("Apply now »", Requisition ID)
   confidence: url
-  adapter: todo
+  adapter: ready
 
 - name: KPMG Italia
   sector: consulting (FS)
   platform: successfactors
   evidence: kpmg.com/it/it/careers -> careers.kpmg.it/job/Milano-<Title>/<id>/?locale=it_IT
   confidence: url
-  adapter: todo
+  adapter: ready
 
 - name: Prometeia
   sector: consulting (risk / quant)
@@ -314,7 +315,7 @@
     apply.careers.hsbc.com/job/Milan-<Title>-Mila-20121/<id>/ (2026); older
     mycareer.hsbc.com/.../PipelineDetail/ is Avature
   confidence: url
-  adapter: todo
+  adapter: ready
 
 - name: Jefferies
   sector: Dealer & banche estere
@@ -337,7 +338,7 @@
   platform: successfactors
   evidence: careers.nomura.com/Nomura/job/Milan-<Title>-20121/<id>
   confidence: url
-  adapter: todo
+  adapter: ready
 
 - name: Société Générale (CIB)
   sector: Dealer & banche estere
@@ -428,7 +429,7 @@
     careers.allianz.com/job/Milano-20122/<id>/ with Unit: Allianz Global Investors;
     /go/Allianz-Global-Investors/5123901/
   confidence: url
-  adapter: todo
+  adapter: ready
 
 - name: Azimut
   sector: Asset manager

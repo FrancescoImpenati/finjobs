@@ -7,11 +7,13 @@ from ingest.adapters.base import Adapter
 from ingest.adapters.greenhouse import GreenhouseAdapter
 from ingest.adapters.lever import LeverAdapter
 from ingest.adapters.smartrecruiters import SmartRecruitersAdapter
+from ingest.adapters.successfactors import SuccessFactorsAdapter
 from ingest.adapters.workday import WorkdayAdapter
 
 ADAPTERS: dict[str, type[Adapter]] = {
     a.ats: a
-    for a in (GreenhouseAdapter, LeverAdapter, SmartRecruitersAdapter, WorkdayAdapter)
+    for a in (GreenhouseAdapter, LeverAdapter, SmartRecruitersAdapter, SuccessFactorsAdapter,
+              WorkdayAdapter)
 }
 
 

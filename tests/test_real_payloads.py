@@ -6,7 +6,7 @@ fields the live APIs actually return.
 from datetime import timezone
 
 from ingest.adapters import get_adapter
-from ingest.config import GreenhouseCompany, WorkdayCompany
+from ingest.config import GreenhouseCompany, SuccessFactorsCompany, WorkdayCompany
 from ingest.location import matches_city
 
 ADYEN = GreenhouseCompany(name="Adyen", slug="adyen", ats="greenhouse", board="adyen")
@@ -54,3 +54,23 @@ def test_workday_blackrock_real(client):
         "/job/London-Greater-London/VP--Trading-Product-Manager_R267239"
     )
     assert not any(matches_city(j.locations, "milano") for j in jobs.values())
+
+
+INTESA = SuccessFactorsCompany(name="Intesa Sanpaolo", slug="intesa-sanpaolo",
+                               ats="successfactors", host="jobs.intesasanpaolo.com")
+
+
+def test_successfactors_intesa_real(client, replay):
+    jobs = {j.external_id: j for j in get_adapter("successfactors", client).run(INTESA)}
+    assert set(jobs) == {"1465484933", "1466222733"}
+    # one request, to the job feed that robots.txt allows (not /services/rss/)
+    assert [(c.method, c.url.path) for c in replay.calls] == [("GET", "/sitemap.xml")]
+
+    ba = jobs["1466222733"]
+    assert ba.title == "Junior Business Analyst"  # " (Milano - Torino, IT)" dropped
+    assert ba.locations == ["Milano - Torino, IT"]
+    assert ba.department == "Digital, Tech & Data Management"
+    assert str(ba.url) == "https://jobs.intesasanpaolo.com/job/Milano-Torino-Junior-Business-Analyst/1466222733/"
+    assert ba.posted_at is None  # the feed has no publication date
+    assert ba.id == "successfactors:intesa-sanpaolo:1466222733"
+    assert _milan(jobs.values()) == {"1466222733"}

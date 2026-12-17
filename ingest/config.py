@@ -33,6 +33,11 @@ class SmartRecruitersCompany(_Company):
     company_id: str  # jobs.smartrecruiters.com/<company_id>
 
 
+class SuccessFactorsCompany(_Company):
+    ats: Literal["successfactors"]
+    host: str  # career site of SAP SuccessFactors Recruiting Marketing, e.g. jobs.intesasanpaolo.com
+
+
 class WorkdayCompany(_Company):
     ats: Literal["workday"]
     host: str  # e.g. acme.wd3.myworkdayjobs.com
@@ -41,7 +46,8 @@ class WorkdayCompany(_Company):
 
 
 CompanyConfig = Annotated[
-    Union[GreenhouseCompany, LeverCompany, SmartRecruitersCompany, WorkdayCompany],
+    Union[GreenhouseCompany, LeverCompany, SmartRecruitersCompany, SuccessFactorsCompany,
+          WorkdayCompany],
     Field(discriminator="ats"),
 ]
 

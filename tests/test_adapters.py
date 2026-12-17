@@ -21,7 +21,7 @@ WD = WorkdayCompany(name="Duomo Bank", slug="duomo-bank", ats="workday",
 
 
 def test_registry_covers_all_ats():
-    assert set(ADAPTERS) == {"greenhouse", "lever", "smartrecruiters", "workday"}
+    assert set(ADAPTERS) == {"greenhouse", "lever", "smartrecruiters", "successfactors", "workday"}
     assert all(issubclass(a, Adapter) for a in ADAPTERS.values())
 
 
@@ -199,3 +199,44 @@ def test_workday_localised_multi_location_text():
         (job,) = get_adapter("workday", c).run(co)
     assert calls == ["POST", "GET"]
     assert job.locations == ["Bologna", "Milano - Brera"]
+
+
+
+# ---------- SuccessFactors ----------
+
+def test_successfactors_feed_edge_cases():
+    from ingest.adapters.successfactors import _strip_location_suffix
+    from ingest.config import SuccessFactorsCompany
+
+    feed = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>X</title>
+<item><title>Quant Analyst (Milano, IT)</title><link>https://jobs.x.com/job/Milano-Quant/1/</link>
+  <g:id>1</g:id><g:location>Milano, IT</g:location></item>
+<item><title>Risk (Model Validation) Specialist</title><link>https://jobs.x.com/job/Roma-Risk/2/</link>
+  <guid>2</guid><g:location>Roma, IT</g:location><g:job_function>Risk</g:job_function></item>
+<item><title>No link, skipped</title><g:id>3</g:id></item>
+</channel></rss>"""
+    co = SuccessFactorsCompany(name="X", slug="x", ats="successfactors", host="jobs.x.com")
+    with httpx.Client(transport=httpx.MockTransport(
+        lambda req: httpx.Response(200, text=feed, headers={"content-type": "text/xml"})
+    )) as c:
+        jobs = {j.external_id: j for j in get_adapter("successfactors", c).run(co)}
+    assert set(jobs) == {"1", "2"}  # id falls back to <guid>; items without a link are skipped
+    assert jobs["1"].title == "Quant Analyst"
+    assert jobs["2"].title == "Risk (Model Validation) Specialist"  # brackets that are not the location stay
+    assert jobs["2"].department == "Risk"
+    assert _strip_location_suffix("Analyst - (Milano, IT)", "Milano, IT") == "Analyst"
+
+
+def test_successfactors_rejects_entity_expansion():
+    """The feed is untrusted XML: an entity bomb must fail, not expand."""
+    from defusedxml import EntitiesForbidden
+    from ingest.config import SuccessFactorsCompany
+
+    bomb = ('<?xml version="1.0"?><!DOCTYPE r [<!ENTITY a "aaaaaaaaaa">'
+            '<!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;">]><rss><channel><item>'
+            '<title>&b;</title></item></channel></rss>')
+    co = SuccessFactorsCompany(name="X", slug="x", ats="successfactors", host="jobs.x.com")
+    with httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, text=bomb))) as c:
+        with pytest.raises(EntitiesForbidden):
+            get_adapter("successfactors", c).run(co)

@@ -1,0 +1,12 @@
+{
+  "_source": "real response, captured 2026-12-18 in the user's desktop browser; 2 of 239 items kept, descriptions cut",
+  "request": {
+    "method": "GET",
+    "url": "https://jobs.intesasanpaolo.com/sitemap.xml",
+    "body": null
+  },
+  "status": 200,
+  "json": null,
+  "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><rss version=\"2.0\" xmlns:g=\"http://base.google.com/ns/1.0\"><channel><title>Intesa Sanpaolo</title><description>Search jobs at Intesa Sanpaolo</description><language>it_IT</language><ttl>720</ttl><item><title>Senior nagyvállalati hitelelemző (Budapest, HU)</title><description><![CDATA[&lt;p&gt;&lt;em&gt;Bankunk az olasz Intesa Sanpaolo Csoport leányvállalata. Univerzális hitelintézetként a hazai pénzpiac egyik meghatározó szereplője&lt;/em&gt;&lt;/p&gt;]]></description><link>https://jobs.intesasanpaolo.com/job/Budapest-Senior-nagyv%C3%A1llalati-hitelelemz%C5%91/1465484933/</link><guid isPermaLink=\"false\">1465484933</guid><g:id>1465484933</g:id><g:expiration_date>2027-01-16</g:expiration_date><g:employer>Intesa Sanpaolo Group</g:employer><g:job_function>Business - Corporate &amp; Investment Banking</g:job_function><g:location>Budapest, HU</g:location></item><item><title>Junior Business Analyst (Milano - Torino, IT)</title><description><![CDATA[&lt;p&gt;&lt;span style=\"color:#ffffff\"&gt;.&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&lt;H2&gt;&lt;b&gt;Overview&lt;/b&gt;&lt;/H2&gt;&lt;/div&gt;]]></description><link>https://jobs.intesasanpaolo.com/job/Milano-Torino-Junior-Business-Analyst/1466222733/</link><guid isPermaLink=\"false\">1466222733</guid><g:id>1466222733</g:id><g:expiration_date>2027-01-16</g:expiration_date><g:employer>Intesa Sanpaolo Group</g:employer><g:job_function>Digital, Tech &amp; Data Management</g:job_function><g:location>Milano - Torino, IT</g:location></item></channel></rss>",
+  "content_type": "text/xml;charset=UTF-8"
+}

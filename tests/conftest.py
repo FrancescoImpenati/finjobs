@@ -44,6 +44,9 @@ class ReplayTransport(httpx.MockTransport):
         rec = self.table.get(_key(request.method, str(request.url), request.content))
         if rec is None:
             return httpx.Response(404, json={"error": f"no fixture for {request.method} {request.url}"})
+        if rec.get("text") is not None:
+            return httpx.Response(rec["status"], text=rec["text"],
+                                  headers={"content-type": rec.get("content_type") or "text/plain"})
         return httpx.Response(rec["status"], json=rec["json"])
 
 

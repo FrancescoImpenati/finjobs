@@ -8,6 +8,7 @@
 #   lever            jobs.lever.co/<site>               (jobs.eu.lever.co -> region: eu)
 #   smartrecruiters  jobs.smartrecruiters.com/<company_id>
 #   workday          https://<host>/wday/cxs/<tenant>/<site>/jobs
+#   successfactors   https://<host>/sitemap.xml        (host = the career site, e.g. jobs.intesasanpaolo.com)
 city: milano
 companies:
   - name: Adyen
@@ -183,6 +184,54 @@ companies:
       Site linked from careers.bankofamerica.com answered on 2026-12-18 with 1971 jobs, none
       in Milan: it is the US lateral site. Milan roles are on the career site's own JSON
       servlet (/services/jobssearchservlet), which needs its own adapter.
+
+  # SAP SuccessFactors career sites: the adapter reads <host>/sitemap.xml.
+  - name: Intesa Sanpaolo
+    slug: intesa-sanpaolo
+    ats: successfactors
+    host: jobs.intesasanpaolo.com
+    note: >-
+      verified live 2026-12-18: /sitemap.xml answered with 239 jobs, 56 with Milan in the
+      location; robots.txt allows it. Group portal: Eurizon, Fideuram and other group
+      companies post here too.
+
+  - name: Allianz (Italia e Allianz Global Investors)
+    slug: allianz
+    ats: successfactors
+    host: careers.allianz.com
+    active: false
+    note: >-
+      SuccessFactors site of the whole Allianz group. On 2026-12-18 the check of
+      /sitemap.xml timed out (the global feed is probably very large): check its size and
+      format before activating.
+
+  - name: EY
+    slug: ey
+    ats: successfactors
+    host: careers.ey.com
+    active: false
+    note: "SuccessFactors URL pattern (careers.ey.com/ey/job/...); feed not checked yet"
+
+  - name: KPMG Italia
+    slug: kpmg
+    ats: successfactors
+    host: careers.kpmg.it
+    active: false
+    note: "SuccessFactors URL pattern (careers.kpmg.it/job/...); feed not checked yet"
+
+  - name: Nomura
+    slug: nomura
+    ats: successfactors
+    host: careers.nomura.com
+    active: false
+    note: "SuccessFactors URL pattern (careers.nomura.com/Nomura/job/...); feed not checked yet"
+
+  - name: HSBC
+    slug: hsbc
+    ats: successfactors
+    host: apply.careers.hsbc.com
+    active: false
+    note: "SuccessFactors URL pattern (apply.careers.hsbc.com/job/...); feed not checked yet"
 
   - name: Visa
     slug: visa

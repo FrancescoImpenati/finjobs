@@ -6,7 +6,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, computed_field
 
-AtsName = Literal["greenhouse", "lever", "smartrecruiters", "workday"]
+AtsName = Literal["greenhouse", "lever", "smartrecruiters", "successfactors", "workday"]
 
 
 def utcnow() -> datetime:

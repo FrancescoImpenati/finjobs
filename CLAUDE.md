@@ -22,12 +22,14 @@ ingest/
     greenhouse.py    GET  boards-api.greenhouse.io/v1/boards/{board}/jobs
     lever.py         GET  api[.eu].lever.co/v0/postings/{site}?mode=json  (skip/limit)
     smartrecruiters.py GET api.smartrecruiters.com/v1/companies/{id}/postings (offset/limit)
+    successfactors.py GET {host}/sitemap.xml  (Google Base job feed, one request; robots.txt bars /services/)
     workday.py       POST {host}/wday/cxs/{tenant}/{site}/jobs  (offset/limit, max 20)
   cli.py             python -m ingest run --city milano
 companies/milano.yaml          companies the pipeline fetches (only active: true)
 companies/census_milano.yaml   phase 0 census: target employers and their platforms
 tests/fixtures/<ats>/          API responses replayed through httpx.MockTransport
-                               real_*.json = trimmed real responses; the rest are synthetic
+                               real_*.json = trimmed real responses; the rest are synthetic.
+                               JSON bodies go under "json", XML feeds under "text"
 ```
 
 ## Rules for the network

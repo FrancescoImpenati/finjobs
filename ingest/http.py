@@ -40,7 +40,7 @@ class HostThrottle:
         self.last[host] = now
 
 
-def request_json(
+def _send(
     client: httpx.Client,
     method: str,
     url: str,
@@ -48,8 +48,8 @@ def request_json(
     retries: int = 3,
     backoff: float = 1.0,
     **kwargs: Any,
-) -> Any:
-    """Send a request and return its decoded JSON. Retries 429/5xx and transport errors."""
+) -> httpx.Response:
+    """Send a request, retrying 429/5xx and transport errors; raise on any other error."""
     for attempt in range(retries + 1):
         try:
             resp = client.request(method, url, **kwargs)
@@ -64,8 +64,18 @@ def request_json(
             time.sleep(wait)
             continue
         resp.raise_for_status()
-        return resp.json()
+        return resp
     raise RuntimeError("unreachable")  # pragma: no cover
+
+
+def request_json(client: httpx.Client, method: str, url: str, **kwargs: Any) -> Any:
+    """Send a request (see `_send`) and return its decoded JSON."""
+    return _send(client, method, url, **kwargs).json()
+
+
+def request_text(client: httpx.Client, method: str, url: str, **kwargs: Any) -> str:
+    """Send a request (see `_send`) and return its body as text (XML feeds, HTML)."""
+    return _send(client, method, url, **kwargs).text
 
 
 def fixture_name(request: httpx.Request) -> str:
@@ -76,7 +86,11 @@ def fixture_name(request: httpx.Request) -> str:
 
 
 class RecordingTransport(httpx.BaseTransport):
-    """Wraps a real transport and saves every JSON response to `directory`."""
+    """Wraps a real transport and saves every response to `directory`.
+
+    JSON bodies go under "json"; anything else (XML feeds) under "text", with its
+    "content_type".
+    """
 
     def __init__(self, directory: str | Path, inner: httpx.BaseTransport | None = None):
         self.dir = Path(directory)
@@ -95,6 +109,9 @@ class RecordingTransport(httpx.BaseTransport):
             "status": resp.status_code,
             "json": _try_json(resp),
         }
+        if record["json"] is None and resp.content:
+            record["text"] = resp.text
+            record["content_type"] = resp.headers.get("content-type")
         (self.dir / fixture_name(request)).write_text(
             json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8"
         )
